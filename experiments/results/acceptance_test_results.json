@@ -3,8 +3,8 @@
     "W01": {
       "name": "Upload CSV dataset (valid, mixed types)",
       "status": "PASS",
-      "duration_sec": 0.0173,
-      "notes": "Dataset ID: ds_e42d0e03db"
+      "duration_sec": 0.0167,
+      "notes": "Dataset ID: ds_a05c5c62cb"
     },
     "W02": {
       "name": "Upload CSV with missing values (imputation verification)",
@@ -15,7 +15,7 @@
     "W03": {
       "name": "View dataset overview, statistics, schema inference",
       "status": "PASS",
-      "duration_sec": 0.0038,
+      "duration_sec": 0.0036,
       "notes": "Continuous: ['age', 'fnlwgt']"
     },
     "W04": {
@@ -52,42 +52,42 @@
       "name": "Start training run via API",
       "status": "PASS",
       "duration_sec": 0.0044,
-      "notes": "Dispatched Job ID: job_967597f040"
+      "notes": "Dispatched Job ID: job_d579638e57"
     },
     "W10": {
       "name": "Monitor training progress (polling / SSE status check)",
       "status": "PASS",
-      "duration_sec": 0.9382,
+      "duration_sec": 0.9374,
       "notes": "Final status: completed"
     },
     "W11": {
       "name": "View live training loss curves (continuous, categorical, total)",
       "status": "PASS",
-      "duration_sec": 0.0024,
-      "notes": "Model ID: model_3bf2450016"
+      "duration_sec": 0.0026,
+      "notes": "Model ID: model_08cca6b70a"
     },
     "W12": {
       "name": "Cancel a running training job",
       "status": "PASS",
-      "duration_sec": 0.0215,
-      "notes": "Cancelled job: job_a5e50ff7b3"
+      "duration_sec": 0.0255,
+      "notes": "Cancelled job: job_234d2fab53"
     },
     "W13": {
       "name": "Generate synthetic samples unconditionally",
       "status": "PASS",
-      "duration_sec": 1.3722,
+      "duration_sec": 1.2791,
       "notes": "Generated 20 samples"
     },
     "W14": {
       "name": "Generate synthetic samples conditionally (target class specification)",
       "status": "PASS",
-      "duration_sec": 0.0856,
+      "duration_sec": 0.0851,
       "notes": "Balanced class conditioning verified"
     },
     "W15": {
       "name": "Apply Classifier-Free Guidance with custom guidance scale (w)",
       "status": "PASS",
-      "duration_sec": 0.0698,
+      "duration_sec": 0.0668,
       "notes": "CFG scale w=1.5 validated"
     },
     "W16": {
@@ -99,19 +99,19 @@
     "W17": {
       "name": "Run fidelity evaluation on generated data",
       "status": "PASS",
-      "duration_sec": 0.432,
-      "notes": "Mean KS: 0.475"
+      "duration_sec": 0.4225,
+      "notes": "Mean KS: 0.5333"
     },
     "W18": {
       "name": "View fidelity report: KS test, Wasserstein, TVD, Frobenius norm",
       "status": "PASS",
       "duration_sec": 0.0,
-      "notes": "Frobenius: 0.6772"
+      "notes": "Frobenius: 0.293"
     },
     "W19": {
       "name": "Run utility evaluation (TSTR vs TRTR)",
       "status": "PASS",
-      "duration_sec": 1.1574,
+      "duration_sec": 0.9771,
       "notes": "Evaluated classifiers"
     },
     "W20": {
@@ -123,7 +123,7 @@
     "W21": {
       "name": "Run privacy evaluation (DCR, NNDR, MIA, exact match)",
       "status": "PASS",
-      "duration_sec": 0.0163,
+      "duration_sec": 0.0158,
       "notes": "DCR Ratio: 1.0"
     },
     "W22": {
@@ -143,25 +143,25 @@
     "B01": {
       "name": "Empty file upload -> 400 Bad Request",
       "status": "PASS",
-      "duration_sec": 0.0022,
+      "duration_sec": 0.0026,
       "notes": "Returned HTTP 400 as expected"
     },
     "B02": {
       "name": "Non-CSV file upload -> 400 Bad Request",
       "status": "PASS",
-      "duration_sec": 0.0019,
+      "duration_sec": 0.0021,
       "notes": "Non-csv rejected with HTTP 400"
     },
     "B03": {
       "name": "Single-column dataset -> validation error / handled",
       "status": "PASS",
-      "duration_sec": 0.0023,
+      "duration_sec": 0.0024,
       "notes": "Handled safely without crash"
     },
     "B04": {
       "name": "All-categorical dataset -> handled gracefully",
       "status": "PASS",
-      "duration_sec": 0.0005,
+      "duration_sec": 0.0006,
       "notes": "Continuous columns = 0 cleanly supported"
     },
     "B05": {
@@ -173,7 +173,7 @@
     "B06": {
       "name": "Target column not found in dataset -> 400 Bad Request",
       "status": "PASS",
-      "duration_sec": 0.0029,
+      "duration_sec": 0.0026,
       "notes": "HTTP 400 target column error"
     },
     "B07": {
@@ -185,25 +185,25 @@
     "B08": {
       "name": "Sampling request with count <= 0 -> 422 Unprocessable Entity",
       "status": "PASS",
-      "duration_sec": 0.0018,
+      "duration_sec": 0.0019,
       "notes": "HTTP 422 rejected count <= 0"
     },
     "B09": {
       "name": "Path traversal in dataset filename -> blocked & sanitized",
       "status": "PASS",
-      "duration_sec": 0.0016,
+      "duration_sec": 0.0018,
       "notes": "Path traversal neutralised"
     },
     "B10": {
       "name": "Cancel nonexistent job -> 404 / 400 handled",
       "status": "PASS",
-      "duration_sec": 0.0021,
+      "duration_sec": 0.002,
       "notes": "Handled with HTTP 400"
     },
     "B11": {
       "name": "Evaluation with mismatched schemas -> exception handled",
       "status": "PASS",
-      "duration_sec": 0.0017,
+      "duration_sec": 0.0018,
       "notes": "Schema mismatch caught safely"
     }
   }
