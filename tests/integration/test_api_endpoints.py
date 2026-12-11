@@ -6,6 +6,7 @@ import pytest
 try:
     from fastapi.testclient import TestClient
     from api.server import app
+    from api.config import settings
     HAS_FASTAPI = True
 except ImportError:
     HAS_FASTAPI = False
@@ -30,6 +31,20 @@ def test_root_and_health_endpoints(client):
     assert res_health.status_code == 200
     assert res_health.json()["status"] == "healthy"
     assert "mps_available" in res_health.json()
+
+
+def test_api_key_protects_api_but_not_health(client, monkeypatch):
+    monkeypatch.setattr(settings, "api_auth_required", True)
+    monkeypatch.setattr(settings, "api_key", "test-api-key")
+
+    assert client.get("/health").status_code == 200
+    assert client.get("/api/v1/datasets").status_code == 401
+
+    response = client.get(
+        "/api/v1/datasets",
+        headers={"X-API-Key": "test-api-key"},
+    )
+    assert response.status_code == 200
 
 
 def test_get_dataset_schema(client):

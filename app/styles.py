@@ -139,26 +139,6 @@ CUSTOM_CSS = """
     color: #FFFFFF;
     line-height: 1.1;
 }
-.ts-delta-pill {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 0.15rem 0.45rem;
-    border-radius: 4px;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.2rem;
-}
-.ts-delta-pill-green {
-    color: #10B981;
-    background: rgba(16, 185, 129, 0.14);
-    border: 1px solid rgba(16, 185, 129, 0.25);
-}
-.ts-delta-pill-red {
-    color: #EF4444;
-    background: rgba(239, 68, 68, 0.14);
-    border: 1px solid rgba(239, 68, 68, 0.25);
-}
 .ts-metric-caption {
     font-size: 0.74rem;
     color: #64748B;
@@ -177,91 +157,6 @@ CUSTOM_CSS = """
 .ts-card:hover {
     border-color: #2D3D5E;
 }
-
-/* Benchmark Model Rank Card (Matching Benchmark Center Reference) */
-.ts-model-card {
-    background: #131B2E;
-    border: 1px solid #1E283D;
-    border-radius: 12px;
-    padding: 1.25rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.2s ease;
-}
-.ts-model-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
-}
-.ts-model-card-purple {
-    border-color: rgba(139, 92, 246, 0.4);
-    box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
-}
-.ts-model-card-cyan {
-    border-color: rgba(6, 182, 212, 0.4);
-    box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
-}
-.ts-model-card-green {
-    border-color: rgba(16, 185, 129, 0.4);
-    box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
-}
-.ts-score-circle {
-    width: 76px;
-    height: 76px;
-    border-radius: 50%;
-    margin: 0.8rem auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border: 3px solid;
-    font-family: 'JetBrains Mono', monospace;
-}
-.ts-score-circle-purple {
-    border-color: #8B5CF6;
-    color: #F8FAFC;
-    background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, transparent 70%);
-}
-.ts-score-circle-cyan {
-    border-color: #06B6D4;
-    color: #F8FAFC;
-    background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, transparent 70%);
-}
-.ts-score-circle-green {
-    border-color: #10B981;
-    color: #F8FAFC;
-    background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%);
-}
-
-/* Horizontal Score Progress Bar */
-.ts-score-row {
-    display: grid;
-    grid-template-columns: 140px 1fr 60px;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.5rem 0;
-    border-bottom: 1px solid #1E283D;
-}
-.ts-score-name {
-    font-size: 0.8rem;
-    color: #8F9CAE;
-    font-weight: 500;
-}
-.ts-progress-track {
-    background: #182238;
-    border-radius: 6px;
-    height: 8px;
-    overflow: hidden;
-    position: relative;
-}
-.ts-progress-fill {
-    height: 100%;
-    border-radius: 6px;
-    transition: width 0.4s ease;
-}
-.ts-fill-green { background: linear-gradient(90deg, #10B981 0%, #34D399 100%); }
-.ts-fill-cyan { background: linear-gradient(90deg, #06B6D4 0%, #38BDF8 100%); }
-.ts-fill-purple { background: linear-gradient(90deg, #8B5CF6 0%, #A78BFA 100%); }
 
 /* Insight Callout Banner (Matching Laptop Mockup Reference) */
 .ts-insight-box {
@@ -345,33 +240,6 @@ CUSTOM_CSS = """
     0% { opacity: 0.4; transform: scale(0.9); }
     50% { opacity: 1.0; transform: scale(1.2); }
     100% { opacity: 0.4; transform: scale(0.9); }
-}
-
-/* Disclaimer & Compliance Alert */
-.ts-disclaimer-box {
-    background: #131B2E;
-    border-left: 4px solid #F59E0B;
-    border-top: 1px solid #1E283D;
-    border-right: 1px solid #1E283D;
-    border-bottom: 1px solid #1E283D;
-    border-radius: 0 8px 8px 0;
-    padding: 1rem 1.25rem;
-    margin: 1.25rem 0;
-}
-.ts-disclaimer-title {
-    font-size: 0.88rem;
-    font-weight: 700;
-    color: #F59E0B;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-bottom: 0.35rem;
-}
-.ts-disclaimer-text {
-    font-size: 0.82rem;
-    color: #8F9CAE;
-    line-height: 1.45;
-    margin: 0;
 }
 
 /* Empty State Box */

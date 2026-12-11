@@ -57,6 +57,10 @@ class Settings(BaseModel):
         default_factory=lambda: int(os.getenv("MAX_UPLOAD_SIZE_BYTES", str(50 * 1024 * 1024)))  # 50MB
     )
     allowed_origins: List[str] = Field(default_factory=_parse_cors_origins)
+    api_auth_required: bool = Field(
+        default_factory=lambda: os.getenv("API_AUTH_REQUIRED", "false").lower() == "true"
+    )
+    api_key: str = Field(default_factory=lambda: os.getenv("TABSYNTH_API_KEY", ""))
 
     # Compute and Job Queue
     device: str = Field(default_factory=lambda: os.getenv("TABSYNTH_DEVICE", "auto"))
@@ -89,6 +93,9 @@ class Settings(BaseModel):
     def validate_production_config(self) -> None:
         """Validates configuration sanity and issues warnings or errors for production."""
         self.ensure_directories()
+
+        if self.api_auth_required and not self.api_key:
+            raise ValueError("TABSYNTH_API_KEY is required when API_AUTH_REQUIRED is enabled.")
         
         # Verify writable storage
         for directory in [self.data_dir, self.checkpoint_dir, self.experiment_dir]:

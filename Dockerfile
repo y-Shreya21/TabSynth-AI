@@ -58,6 +58,7 @@ ENV PYTHONUNBUFFERED=1 \
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     libgomp1 \
+    gosu \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy installed Python packages from builder stage
@@ -71,14 +72,19 @@ RUN groupadd -g 1000 tabsynth && \
              /app/data/synthetic \
              /app/checkpoints \
              /app/experiments/results \
-             /app/backups && \
-    chown -R tabsynth:tabsynth /app
+             /app/backups \
+             /data && \
+    chown -R tabsynth:tabsynth /app /data
+
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod 755 /usr/local/bin/docker-entrypoint.sh
 
 # Copy application code into container
 COPY --chown=tabsynth:tabsynth . /app
 
-# Switch to unprivileged execution user
-USER tabsynth
+# The entrypoint initializes mounted volume ownership, then drops privileges.
+USER root
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 
 # Expose ports for FastAPI (8000) and Streamlit (8501)
 EXPOSE 8000 8501

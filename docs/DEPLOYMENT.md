@@ -81,3 +81,45 @@ The `docker-compose.yml` mounts local host directories into `/app`:
 ```bash
 docker compose down
 ```
+
+---
+
+## 3. Hybrid Deployment (Vercel Frontend + Fly.io API)
+
+The Vercel project root is `web/`, a lightweight Next.js overview dashboard. Keep the FastAPI and PyTorch workloads on Fly.io; the full Python application exceeds Vercel's 500 MB function bundle limit. The Streamlit dashboard remains available for local/Docker deployments.
+
+### Deploy the API to Fly.io
+Install `flyctl`, choose a unique app name and region, and set the matching app name in `fly.toml`:
+
+```bash
+fly auth login
+fly apps create <unique-api-name>
+fly volumes create tabsynth_data --region <region> --size 20 --app <unique-api-name>
+```
+
+Generate a strong API key and configure the same value as a Fly secret and a Vercel environment variable. Do not commit the key:
+
+```bash
+fly secrets set TABSYNTH_API_KEY=<strong-random-key> --app <unique-api-name>
+fly deploy --config fly.toml --app <unique-api-name> --wait-timeout 10m
+fly status --app <unique-api-name>
+fly logs --app <unique-api-name>
+```
+
+The API health endpoint is public for Fly's health check; all other routes require the `X-API-Key` header. The API key is mandatory in this Fly production configuration. The single Fly Machine uses a persistent `/data` volume for SQLite, datasets, checkpoints, and experiment results. Keep the Machine and volume in the same region. This SQLite deployment is single-instance, not high availability.
+
+### Deploy the overview frontend to Vercel
+Create a Vercel project from this repository and set its **Root Directory** to `web`. Configure these server-side environment variables for Production (and Preview if needed):
+
+- `TABSYNTH_API_URL=https://<unique-api-name>.fly.dev`
+- `TABSYNTH_API_KEY=<the-same-strong-random-key>`
+
+Then deploy from the `web/` directory:
+
+```bash
+npm install
+npm run build
+vercel --prod
+```
+
+The frontend calls the Fly API from the Next.js server, so the API key is not exposed to browser JavaScript and browser CORS is not required. The dashboard currently provides an overview of backend health, datasets, models, and jobs.

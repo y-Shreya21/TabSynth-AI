@@ -1,7 +1,10 @@
 """FastAPI application factory for TabSynth Analytics API."""
 
+import hmac
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from fastapi.exceptions import RequestValidationError
 
@@ -37,6 +40,20 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    @app.middleware("http")
+    async def require_api_key(request, call_next):
+        if settings.api_auth_required and request.url.path != "/health":
+            provided_key = request.headers.get("X-API-Key", "")
+            if not hmac.compare_digest(
+                provided_key.encode("utf-8"),
+                settings.api_key.encode("utf-8"),
+            ):
+                return JSONResponse(
+                    status_code=401,
+                    content={"detail": "Missing or invalid API key"},
+                )
+        return await call_next(request)
 
     # 3. Centralized Exception Handlers
     app.add_exception_handler(StarletteHTTPException, http_exception_handler)
